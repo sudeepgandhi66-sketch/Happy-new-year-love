@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Our 2026 Recap • Sudeep &amp; Riya</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #7d192b 0%, #4d0d19 52%, #2b060d 100%);
+    color: #fff3f5;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    padding: 28px 20px 44px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 0.45s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: rgba(255, 220, 226, 0.78);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  h1 em {
+    font-style: italic;
+    color: #ffd1d9;
+  }
+  .sub {
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(255, 232, 236, 0.85);
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    margin-top: 22px;
+    background: #fff3f5;
+    color: #5a101f;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    transition: transform 0.15s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn.ghost {
+    background: rgba(255, 243, 245, 0.14);
+    color: #fff3f5;
+    border: 1px solid rgba(255, 220, 226, 0.35);
+    box-shadow: none;
+  }
+
+  /* SCREEN 1: Vinyl Intro */
+  .vinyl-stage {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 18px 0 16px;
+    cursor: pointer;
+  }
+  .vinyl {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #f7efe8 0 28%, #8f1d2e 28.5% 30%, #141414 30.5% 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55), inset 0 0 0 8px rgba(255,255,255,0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spin 10s linear infinite;
+    animation-play-state: paused;
+  }
+  .vinyl.spinning {
+    animation-play-state: running;
+  }
+  .vinyl::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .vinyl-label {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: #fdf6ee;
+    color: #4d0d19;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.25;
+    border: 2px solid #c98893;
+  }
+  .tonearm {
+    position: absolute;
+    top: 10px;
+    right: -12px;
+    width: 14px;
+    height: 135px;
+    background: linear-gradient(90deg, #cfcfcf, #ffffff, #a6a6a6);
+    border-radius: 8px;
+    transform-origin: top center;
+    transform: rotate(12deg);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    transition: transform 0.45s ease;
+  }
+  .tonearm.playing {
+    transform: rotate(22deg);
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* SCREEN 2: Gift Hub */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    margin: 14px 0 22px;
+  }
+  .gift-item {
+    background: rgba(255, 243, 245, 0.08);
+    border: 1px solid rgba(255, 220, 226, 0.25);
+    border-radius: 16px;
+    padding: 16px 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .gift-item:active { transform: scale(0.95); }
+  .gift-item.opened {
+    background: rgba(255, 243, 245, 0.18);
+    border-color: #ffd1d9;
+  }
+  .gift-icon { font-size: 32px; margin-bottom: 8px; }
+  .gift-title {
+    font-size: 12px;
+    font-style: italic;
+    color: #ffe8ec;
+    line-height: 1.3;
+  }
+  .gift-status {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    color: rgba(255, 220, 226, 0.65);
+  }
+  .gift-item.opened .gift-status { color: #ffcad4; }
+
+  /* Pixel Heart */
+  .pixel-heart {
+    display: grid;
+    grid-template-columns: repeat(7, 14px);
+    gap: 3px;
+    margin: 10px 0 4px;
+  }
+  .px { width: 14px; height: 14px; border-radius: 2px; }
+  .px.empty { background: transparent; }
+  .px.outline { background: rgba(255, 243, 245, 0.22); }
+  .px.filled {
+    background: #ff6b8b;
+    box-shadow: 0 0 8px rgba(255, 107, 139, 0.7);
+  }
+
+  /* SCREEN 3: Polaroids */
+  .polaroid-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 6px 0 10px;
+  }
+  .polaroid {
+    background: #fff9f5;
+    padding: 8px 8px 18px;
+    border-radius: 4px;
+    width: 78%;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.42);
+    color: #4d0d19;
+    text-align: left;
+  }
+  .polaroid:nth-child(odd) { align-self: flex-start; transform: rotate(-3deg); }
+  .polaroid:nth-child(even) { align-self: flex-end; transform: rotate(3deg); }
+  .polaroid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+  }
+  .pol-cap {
+    margin-top: 8px;
+    font-size: 13px;
+    font-style: italic;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* SCREEN 4: Song Player */
+  .song-card {
+    width: 100%;
+    background: linear-gradient(160deg, #9d2438, #6b1322);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,220,226,0.22);
+  }
+  .song-art {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .song-meta { text-align: left; margin-bottom: 12px; }
+  .song-meta h3 { font-size: 19px; font-weight: normal; }
+  .song-meta p {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    color: rgba(255,228,233,0.78);
+    margin-top: 2px;
+  }
+  .progress {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #ffd1d9;
+    transition: width 0.1s linear;
+  }
+  .play-btn {
+    background: #fff3f5;
+    color: #5a101f;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  }
+
+  /* SCREEN 5: Envelope & Camera */
+  .envelope {
+    width: 240px;
+    height: 165px;
+    background: #f4e6d8;
+    border-radius: 8px;
+    position: relative;
+    margin: 12px 0 16px;
+    box-shadow: 0 16px 34px rgba(0,0,0,0.45);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 3px solid #e0cbb8;
+  }
+  .wax {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #c93b55, #7d192b);
+    color: #fff3f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-style: italic;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  }
+  .camera-frame {
+    width: 100%;
+    background: #a32a3e;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 16px 34px rgba(0,0,0,0.48);
+    border: 2px solid #d47989;
+    margin-top: 10px;
+  }
+  .camera-frame img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid #2b060d;
+  }
+  .letter-note {
+    display: none;
+    background: #fdf6ee;
+    color: #4d0d19;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .letter-note.show { display: block; animation: fadeIn 0.4s ease; }
+
+  /* SCREEN 6: 2027 Wishes */
+  .wishes-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 12px 0 22px;
+  }
+  .wish-note {
+    background: #fdf6ee;
+    color: #4d0d19;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-style: italic;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .wish-note:nth-child(odd) { transform: rotate(-1.5deg); }
+  .wish-note:nth-child(even) { transform: rotate(1.5deg); }
+  .wish-note::before {
+    content: "😊";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="Tum-se-hi.mp3" loop preload="auto"></audio>
+
+<div class="app">
+  <!-- SCREEN 1: Vinyl Intro -->
+  <section class="screen active" id="s-intro">
+    <div class="eyebrow">Our 2026 Recap</div>
+    <h1><em>these memories</em> make me smile</h1>
+    <div class="vinyl-stage" onclick="togglePlay()" title="Tap vinyl to play/pause">
+      <div class="vinyl" id="vinylDisc">
+        <div class="vinyl-label">
+          <span>Sudeep</span>
+          <span>&amp; Riya</span>
+        </div>
+      </div>
+      <div class="tonearm" id="tonearm"></div>
+    </div>
+    <button class="btn" onclick="startRecap()">Start our recap →</button>
+  </section>
+
+  <!-- SCREEN 2: Gift Hub -->
+  <section class="screen" id="s-hub">
+    <div class="eyebrow" id="hubStatus">Open all three gifts</div>
+    <h1>A little <em>gift</em> for you</h1>
+    <div class="gift-grid">
+      <div class="gift-item" id="g1" onclick="openGift(1, 's-memories')">
+        <div class="gift-icon">📷</div>
+        <div class="gift-title">1. the memories</div>
+        <div class="gift-status" id="st1">tap to open</div>
+      </div>
+      <div class="gift-item" id="g2" onclick="openGift(2, 's-song')">
+        <div class="gift-icon">📼</div>
+        <div class="gift-title">2. our song</div>
+        <div class="gift-status" id="st2">tap to open</div>
+      </div>
+      <div class="gift-item" id="g3" onclick="openGift(3, 's-letter')">
+        <div class="gift-icon">💌</div>
+        <div class="gift-title">3. a message</div>
+        <div class="gift-status" id="st3">tap to open</div>
+      </div>
+    </div>
+
+    <div class="pixel-heart" id="pixelHeart"></div>
+    <button class="btn" id="wishesBtn" style="display:none;" onclick="go('s-wishes')">Here's to 2027 →</button>
+  </section>
+
+  <!-- SCREEN 3: Polaroid Memories -->
+  <section class="screen" id="s-memories">
+    <div class="eyebrow">The Memories • 2026</div>
+    <h1>Our most <em>precious</em> moments</h1>
+    <div class="polaroid-stack">
+      <div class="polaroid">
+        <img src="Photo7.jpeg" alt="First photo together">
+        <div class="pol-cap"><span>01 • Our first photo</span><span>♡</span></div>
+      </div>
+      <div class="polaroid">
+        <img src="Photo3.jpeg" alt="Goa trip">
+        <div class="pol-cap"><span>02 • Goa trip</span><span>♡</span></div>
+      </div>
+      <div class="polaroid">
+        <img src="Photo1.jpeg" alt="Proposal day">
+        <div class="pol-cap"><span>03 • Oct 21, 1:30 PM</span><span>♡</span></div>
+      </div>
+    </div>
+    <button class="btn" onclick="go('s-hub')">Back to surprises →</button>
+  </section>
+
+  <!-- SCREEN 4: Our Song -->
+  <section class="screen" id="s-song">
+    <div class="eyebrow">Our Song • 2026</div>
+    <h1>Our song of <em>2026</em></h1>
+    <div class="sub">The one that always reminds me of you</div>
+    <div class="song-card">
+      <img class="song-art" src="Photo2.jpeg" alt="Album cover">
+      <div class="song-meta">
+        <h3>Tum Se Hi</h3>
+        <p>Mohit Chauhan • Jab We Met</p>
+      </div>
+      <div class="progress" onclick="seekAudio(event)">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    </div>
+    <button class="btn" onclick="go('s-hub')">Back to surprises →</button>
+  </section>
+
+  <!-- SCREEN 5: Message & Camera -->
+  <section class="screen" id="s-letter">
+    <div class="eyebrow">A Message For You</div>
+    <h1>Words I <em>meant</em> to say</h1>
+    <div class="envelope" id="env" onclick="revealLetter()">
+      <div class="wax">R</div>
+    </div>
+    <div class="letter-note" id="letterNote">
+      You brought my lost smile back to my face. You didn't just make me happy—you made my heart and soul happy. My belief in love was restored only because of you. Always you, Riya.
+    </div>
+    <div class="camera-frame">
+      <img src="Photo2.jpeg" alt="Museum photo">
+    </div>
+    <button class="btn" onclick="go('s-hub')">Back to surprises →</button>
+  </section>
+
+  <!-- SCREEN 6: 2027 Wishes -->
+  <section class="screen" id="s-wishes">
+    <div class="eyebrow">My Wishes For Us</div>
+    <h1>Here's to <em>2027</em></h1>
+    <div class="wishes-grid">
+      <div class="wish-note">celebrating every tiny victory</div>
+      <div class="wish-note">more blurry selfies</div>
+      <div class="wish-note">more spontaneous adventures</div>
+    </div>
+    <div class="pixel-heart" id="pixelHeartFinal"></div>
+    <button class="btn ghost" onclick="go('s-intro')">Replay our recap ↺</button>
+  </section>
+</div>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+const playBtn = document.getElementById("playBtn");
+const progressBar = document.getElementById("progressBar");
+const vinylDisc = document.getElementById("vinylDisc");
+const tonearm = document.getElementById("tonearm");
+
+bgMusic.addEventListener("play", () => {
+  vinylDisc.classList.add("spinning");
+  tonearm.classList.add("playing");
+  playBtn.textContent = "⏸";
+});
+
+bgMusic.addEventListener("pause", () => {
+  vinylDisc.classList.remove("spinning");
+  tonearm.classList.remove("playing");
+  playBtn.textContent = "▶";
+});
+
+const opened = { 1: false, 2: false, 3: false };
+const heartMap = [
+  0,1,1,0,1,1,0,
+  1,1,1,1,1,1,1,
+  1,1,1,1,1,1,1,
+  0,1,1,1,1,1,0,
+  0,0,1,1,1,0,0,
+  0,0,0,1,0,0,0
+];
+
+function renderHeart(id, filledCount) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  let idx = 0;
+  heartMap.forEach(cell => {
+    const d = document.createElement("div");
+    if (!cell) {
+      d.className = "px empty";
+    } else {
+      idx++;
+      d.className = "px " + (idx <= filledCount ? "filled" : "outline");
+    }
+    el.appendChild(d);
+  });
+}
+
+renderHeart("pixelHeart", 0);
+renderHeart("pixelHeartFinal", 30);
+
+function go(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function startRecap() {
+  bgMusic.play().catch(() => {});
+  go("s-hub");
+}
+
+function openGift(num, target) {
+  opened[num] = true;
+  document.getElementById("g" + num).classList.add("opened");
+  document.getElementById("st" + num).textContent = "✓ opened";
+
+  const count = Object.values(opened).filter(Boolean).length;
+  renderHeart("pixelHeart", count * 10);
+  if (count === 3) {
+    document.getElementById("hubStatus").textContent = "All three opened";
+    document.getElementById("wishesBtn").style.display = "inline-block";
+  }
+  go(target);
+}
+
+function togglePlay() {
+  if (bgMusic.paused) {
+    bgMusic.play().catch(() => {});
+  } else {
+    bgMusic.pause();
+  }
+}
+
+bgMusic.addEventListener("timeupdate", () => {
+  if (bgMusic.duration) {
+    progressBar.style.width = ((bgMusic.currentTime / bgMusic.duration) * 100) + "%";
+  }
+});
+
+function seekAudio(e) {
+  if (!bgMusic.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  bgMusic.currentTime = pct * bgMusic.duration;
+}
+
+function revealLetter() {
+  document.getElementById("env").style.display = "none";
+  document.getElementById("letterNote").classList.add("show");
+}
+</script>
+</body>
+</html>
