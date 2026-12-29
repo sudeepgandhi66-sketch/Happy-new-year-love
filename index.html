@@ -211,7 +211,7 @@
     box-shadow: 0 0 8px rgba(255, 107, 139, 0.7);
   }
 
-  /* SCREEN 3: Polaroids (Cleanly Centered & Aligned) */
+  /* SCREEN 3: Polaroids */
   .polaroid-stack {
     width: 100%;
     display: flex;
@@ -239,6 +239,13 @@
     object-position: center 20%;
     display: block;
     border-radius: 3px;
+  }
+  /* Show full uncropped photo for Our first photo */
+  .polaroid img.full-photo {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    background: #f5ebe3;
   }
   .pol-cap {
     margin-top: 10px;
@@ -341,14 +348,15 @@
     border: 2px solid #d47989;
     margin: 10px auto 0;
   }
+  /* Show full uncropped Garba photo */
   .camera-frame img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: center 20%;
+    height: auto;
+    object-fit: contain;
     display: block;
     border-radius: 8px;
     border: 3px solid #2b060d;
+    background: #2b060d;
   }
   .letter-note {
     display: none;
@@ -448,7 +456,7 @@
     <h1>Our most <em>precious</em> moments</h1>
     <div class="polaroid-stack">
       <div class="polaroid">
-        <img src="Photo7.jpeg" alt="First photo together">
+        <img class="full-photo" src="Photo7.jpeg" alt="First photo together">
         <div class="pol-cap"><span>01 • Our first photo</span><span>♡</span></div>
       </div>
       <div class="polaroid">
